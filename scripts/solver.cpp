@@ -32,10 +32,10 @@ int max_p[MAXN], max_q[MAXN];
 bool found = false;
 int found_seq[MAXN];
 long long nodes = 0;
-long long node_limit = 100'000'000'000LL;
+long long node_limit = 500'000'000'000LL;
 bool aborted = false;
 
-// Prefix locking state: locks the first (prev_N / 3) elements of prev_best
+// Prefix locking state: locks the first (prev_N / 4) elements of prev_best
 // whenever prev_best is lexicographically <= target on that prefix.
 vector<int> prev_best;
 int lock_prefix = 0;
@@ -278,11 +278,11 @@ int main() {
         }
         for (int i = 0; i < N; i++) target[i] = row[i];
 
-        // Lock up to (prev_N / 3) elements from prev_best whenever prev_best <= target
+        // Lock up to (prev_N / 4) elements from prev_best whenever prev_best <= target
         // lexicographically on that prefix (overrides early suboptimal terms in target).
         lock_prefix = 0;
         if (!prev_best.empty() && (int)prev_best.size() < N) {
-            int third = (int)prev_best.size() / 3;
+            int third = (int)prev_best.size() / 4;
             bool leq = true;
             for (int i = 0; i < third; i++) {
                 if (prev_best[i] < target[i]) break;
